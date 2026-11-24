@@ -205,7 +205,17 @@ tell application "Ghostty"
     end if
 end tell'
 '''
-cmd-b = 'exec-and-forget open -na "Google Chrome"'
+cmd-b = '''exec-and-forget osascript -e '
+tell application "Google Chrome"
+    if it is running
+        tell application "System Events" to tell process "Google Chrome"
+            click menu item "New Window" of menu "File" of menu bar 1
+        end tell
+    else
+        activate
+    end if
+end tell'
+'''
 cmd-y = 'exec-and-forget open "https://youtube.com"'
 
 # Fullscreen
