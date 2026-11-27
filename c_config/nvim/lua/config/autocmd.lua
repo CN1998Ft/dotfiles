@@ -174,6 +174,17 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- scratch file prompt to delete/save
+local scratch_file = vim.api.nvim_create_augroup("scratch_file", { clear = true })
+
+vim.api.nvim_create_autocmd("QuitPre", {
+    group = scratch_file,
+    pattern = { "scratch.md", "temp.md", "scratch.txt", "temp.txt" },
+    callback = function()
+        require("config.Fengtao").scratch_file_function()
+    end,
+})
+
 -- auto create dir when saving file without intermediate directory
 local inter_dir = vim.api.nvim_create_augroup("inter_dir_create", { clear = true })
 

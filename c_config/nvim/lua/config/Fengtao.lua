@@ -344,6 +344,33 @@ local function delete_package()
     end)
 end
 
+local function scratch_file_function()
+    vim.ui.input({ prompt = "Do you want to save file [Yes/No]: " }, function(input)
+        if not input then
+            return
+        end
+        local decision = (input:lower() == "y" or input:lower() == "yes")
+        local bufName = vim.fn.expand("%:p")
+        if decision then
+            local bufId = vim.api.nvim_get_current_buf()
+            vim.ui.input({ prompt = "Save as: " }, function(filename)
+                if not filename or filename == "" then
+                    return
+                end
+                vim.api.nvim_buf_set_name(bufId, filename)
+                vim.cmd([[write]])
+            end)
+            if vim.fn.filereadable(bufName) == 1 then
+                vim.fs.rm(bufName)
+            end
+        else
+            if vim.fn.filereadable(bufName) == 1 then
+                vim.fs.rm(bufName)
+            end
+        end
+    end)
+end
+
 M.pick_config = pick_config
 M.pick_dir_file = pick_dir_file
 M.restart_session = restart_session
@@ -352,5 +379,6 @@ M.execute_file = execute_file
 M.execute_file_with_args = execute_file_with_args
 M.swap_indent_highlight = swap_indent_highlight
 M.delete_package = delete_package
+M.scratch_file_function = scratch_file_function
 
 return M
