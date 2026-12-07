@@ -359,10 +359,10 @@ local function scratch_file_function()
                 end
                 vim.api.nvim_buf_set_name(bufId, filename)
                 vim.cmd([[write]])
+                if vim.fn.filereadable(bufName) == 1 then
+                    vim.fs.rm(bufName)
+                end
             end)
-            if vim.fn.filereadable(bufName) == 1 then
-                vim.fs.rm(bufName)
-            end
         else
             if vim.fn.filereadable(bufName) == 1 then
                 vim.fs.rm(bufName)

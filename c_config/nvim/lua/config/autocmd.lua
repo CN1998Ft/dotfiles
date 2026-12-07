@@ -177,7 +177,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- scratch file prompt to delete/save
 local scratch_file = vim.api.nvim_create_augroup("scratch_file", { clear = true })
 
-vim.api.nvim_create_autocmd("QuitPre", {
+vim.api.nvim_create_autocmd("BufUnload", {
     group = scratch_file,
     pattern = { "scratch.md", "temp.md", "scratch.txt", "temp.txt" },
     callback = function()
