@@ -111,43 +111,33 @@ appimage_setup() {
     echo -n "[[Installing AppImages into ~/opt/ ... ]]: "
     if [[ -d ~/opt ]]; then
         rm -rf ~/opt
-    else
-        mkdir ~/opt> /dev/null 2>&1
     fi
+    mkdir ~/opt> /dev/null 2>&1
 
-    if [[ ! -x ~/opt/neovide ]]; then
-        wget \
-            "https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage" \
-            > /dev/null 2>&1
-        chmod u+x neovide.AppImage && mv neovide.AppImage ~/opt/neovide
-    fi
+    wget \
+        "https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage" \
+        -O ~/opt/neovide > /dev/null 2>&1
 
-    echo -n "25% done "
+    echo -n "25% "
 
-    if [[ ! -x ~/opt/drawio ]]; then
-        drawio_url=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest | grep "browser_download_url.*x86_64.*AppImage" | cut -d '"' -f 4)
-        wget "$drawio_url" -O drawio.AppImage > /dev/null 2>&1
-        chmod u+x drawio.AppImage && mv drawio.AppImage ~/opt/drawio
-    fi
+    drawio_url=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest | grep "browser_download_url.*x86_64.*AppImage" | cut -d '"' -f 4)
+    wget "$drawio_url" -O ~/opt/drawio > /dev/null 2>&1
 
-    echo -n "50% done "
+    echo -n "50% "
 
-    if [[ ! -x ~/opt/Wechat ]]; then
-        wget \
-            "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage" \
-            -O Wechat.AppImage > /dev/null 2>&1
-        chmod u+x Wechat.AppImage && mv Wechat.AppImage ~/opt/wechat
-    fi
+    wget \
+        "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage" \
+        -O ~/opt/wechat > /dev/null 2>&1
 
-    echo -n "75% done "
+    echo -n "75% "
 
-    if [[ ! -x ~/opt/Wechat ]]; then
-        vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
-        wget $vial_url -O Vial.AppImage > /dev/null 2>&1
-        chmod u+x Vial.AppImage && mv Vial.AppImage ~/opt/vial
-    fi
+    vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
+    wget $vial_url -O ~/opt/vial > /dev/null 2>&1
 
-    echo -n "100% done "
+    echo -n "100% done"
+
+    chmod u+x ~/opt/*
+
     echo "AppImages downloaded to ~/opt"
 }
 
@@ -195,19 +185,21 @@ mac_default() {
 
 fedora_node_name_regex='^.*[Ff]edora.*$'
 
-if [[ "$node_name" == "Darwin" ]]; then
-        mac_install
-        stow --restow -t ~ mac_home
-        stow --restow -t ~/.config c_config
-        mac_default
-elif [[ "$node_name" =~ $fedora_node_name_regex ]]; then
-        fedora_install
-        appimage_setup
-        stow --restow -t ~ fedora_home
-        stow --restow -t ~/.config c_config
-        sddm_setup
-        update-desktop-database ~/.local/share/applications
-else
-        echo "The $os_name not available"
-        echo 'If running on window, try `win_update.bat`'
+if ! (return 2>/dev/null); then
+    if [[ "$node_name" == "Darwin" ]]; then
+            mac_install
+            stow --restow -t ~ mac_home
+            stow --restow -t ~/.config c_config
+            mac_default
+    elif [[ "$node_name" =~ $fedora_node_name_regex ]]; then
+            fedora_install
+            appimage_setup
+            stow --restow -t ~ fedora_home
+            stow --restow -t ~/.config c_config
+            sddm_setup
+            update-desktop-database ~/.local/share/applications
+    else
+            echo "The $os_name not available"
+            echo 'If running on window, try `win_update.bat`'
+    fi
 fi
