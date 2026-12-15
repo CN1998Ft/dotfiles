@@ -2,7 +2,7 @@
 Type=Application
 Name=Neovide
 GenericName=GUI neovim
-Exec=bash -c "~/AppImages/neovide.AppImage"
+Exec=bash -c "~/opt/neovide"
 Terminal=false
 Keywords=Text;editor;
 Icon=/home/fengtao/.local/share/icons/neovide.png

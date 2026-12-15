@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Vial
 Type=Application
-Exec=bash -c "~/AppImages/Vial.AppImage"
+Exec=bash -c "~/opt/vial"
 Terminal=false
 NoDisplay=false
 Categories=Utility;

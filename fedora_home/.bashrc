@@ -85,11 +85,11 @@ openf() {
 }
 
 nvide() {
-    ~/AppImages/neovide.AppImage "$@" --no-fork & disown
+    ~/opt/neovide "$@" --no-fork & disown
 }
 
 drawio() {
-    ~/AppImages/drawio.AppImage "$@" --no-fork & disown
+    ~/opt/drawio "$@" --no-fork & disown
 }
 
 if [[ -d "$HOME/miniforge3" ]]; then
