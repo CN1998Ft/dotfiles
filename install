@@ -109,32 +109,38 @@ fedora_install() {
 
 appimage_setup() {
     echo -n "[[Installing AppImages into ~/opt/ ... ]]: "
-    if [[ -d ~/opt ]]; then
-        rm -rf ~/opt
+    if [[ ! -d ~/opt ]]; then
+        mkdir ~/opt> /dev/null 2>&1
     fi
-    mkdir ~/opt> /dev/null 2>&1
 
-    wget \
-        "https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage" \
-        -O ~/opt/neovide > /dev/null 2>&1
+    if [[ -x ~/opt/neovide ]]; then
+        rm -rf ~/opt/neovide
+        local neovide_url="https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage"
+        wget "$neovide_url" -O ~/opt/neovide > /dev/null 2>&1
+        echo -n "25% "
+    fi
 
-    echo -n "25% "
+    # The download speed for drawio and Wechat are too slow so no re-download everytime.
+    if [[ ! -x ~/opt/drawio ]]; then
+        rm -rf ~/opt/drawio
+        local drawio_url=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest | grep "browser_download_url.*x86_64.*AppImage" | cut -d '"' -f 4)
+        wget "$drawio_url" -O ~/opt/drawio > /dev/null 2>&1
+        echo -n "50% "
+    fi
 
-    drawio_url=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest | grep "browser_download_url.*x86_64.*AppImage" | cut -d '"' -f 4)
-    wget "$drawio_url" -O ~/opt/drawio > /dev/null 2>&1
+    if [[ ! -x ~/opt/wechat ]]; then
+        rm -rf ~/opt/wechat
+        local wechat_url="https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage"
+        wget "$wechat_url" -O ~/opt/wechat > /dev/null 2>&1
+        echo -n "75% "
+    fi
 
-    echo -n "50% "
-
-    wget \
-        "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage" \
-        -O ~/opt/wechat > /dev/null 2>&1
-
-    echo -n "75% "
-
-    vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
-    wget $vial_url -O ~/opt/vial > /dev/null 2>&1
-
-    echo -n "100% done"
+    if [[ -x ~/opt/vial ]]; then
+        rm -rf ~/opt/vial
+        local vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
+        wget $vial_url -O ~/opt/vial > /dev/null 2>&1
+        echo -n "100% done"
+    fi
 
     chmod u+x ~/opt/*
 
