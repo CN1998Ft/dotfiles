@@ -3,17 +3,9 @@
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>e", "<Cmd>Oil<CR>", { desc = "Explorer" })
 vim.keymap.set("n", "<leader>n", "<Cmd>tabnew<CR>", { desc = "New file" })
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window", remap = true })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window", remap = true })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window", remap = true })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window", remap = true })
 vim.keymap.set("n", "<S-h>", "<Cmd>bp<CR>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<S-l>", "<Cmd>bn<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>q", "<Cmd>copen<CR>", { desc = "Quickfix List" })
--- temp test
--- vim.keymap.set("n", "<leader>j", function()
---   require("config.c_template").c_template()
--- end, { desc = "temp test function" })
 
 -- Comment above the line and below the line
 vim.keymap.set("n", "gco", "o<Esc>Vcx<Esc><Cmd>normal gcc<CR>fxa<BS>", { desc = "Comment below" })
