@@ -214,3 +214,56 @@ button:hover {
 #scratchpad {
     background: rgba(61, 72, 77, 0.8);
 }
+/* The power icon button in the bar */
+#custom-power {
+    padding: 0 0 0 0;
+    margin: 1px 6px 4px 1px;
+    color: #F85552;
+    background-color: #1e1e2e;
+    border-radius: 6px;
+}
+
+#custom-power:hover {
+    background-color: #313244;
+    color: #ffffff;
+}
+
+/* The popup menu container */
+menu {
+    background-color: #272E33;
+    color: #D3C6AA;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 6px;
+}
+
+/* Individual items (Shutdown, Reboot, Suspend, etc.) */
+menuitem {
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+menuitem:hover {
+    background-color: #313244;
+    color: #F85552;
+}
+
+#custom-tailscale {
+    padding: 0 5px;
+    margin: 1px;
+    border-radius: 4px;
+    background-color: #3d484d;
+    color: #d3c6aa;
+}
+
+#custom-tailscale.running {
+    background-color: #1E2326;
+    color: #D3C6AA;
+}
+
+/* Optional: separator line if your power_menu.xml uses <child><object class="GtkSeparatorMenuItem"/></child> */
+separator {
+    background-color: #45475a;
+    margin: 4px 0;
+    min-height: 1px;
+}

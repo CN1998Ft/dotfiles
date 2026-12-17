@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+state=$(tailscale status --json 2>/dev/null | jq -r '.BackendState')
+
+status()
+{
+    if [[ "$state" == "Running" ]]; then
+        printf '{"text":"%s", "tooltip":"Tailscale: %s", "class": "running"}\n' " 󱗼 " "$state"
+
+    elif [[ "$state" == "" ]]; then
+        printf '{"text":"%s", "tooltip":"tailscaled not running", "class": "stopped"}\n' " 󱗽 "
+    else
+        printf '{"text":"%s", "tooltip":"Tailscale: %s", "class": "stopped"}\n' " 󱗽 " "$state"
+    fi
+}
+
+toggle()
+{
+    if [[ "$state" == "Running" ]]; then
+        tailscale down
+    else
+        tailscale up
+    fi
+}
+
+if ! (return 2>/dev/null); then
+    case "$1" in
+        status)
+            status
+            ;;
+        toggle)
+            toggle
+            ;;
+        *)
+            ;;
+    esac
+fi

@@ -57,6 +57,7 @@ f_pkg=(
     @c-development
     niri
     @swaywm-extended
+    tailscale
     # zathura
     # zathura-pdf-poppler
     # for use of AppImage, e.g. LocalSend and drawio.
@@ -88,6 +89,7 @@ m_pkg=(
     hiddenbar
     ghostty
     status-trio
+    tailscale-app
 )
 
 # define the fedora install function
@@ -147,14 +149,23 @@ appimage_setup() {
     echo "AppImages downloaded to ~/opt"
 }
 
-# define the sddm login screen function
-sddm_setup() {
+system_setup() {
+    # define the sddm login screen function
     sudo cp ./3-ristretto.jpg ./distant-green-mountains.jpg /usr/share/backgrounds/
     str="[General]\nbackground=/usr/share/backgrounds/distant-green-mountains.jpg"
     sddm_theme_conf="/usr/share/sddm/themes/03-sway-fedora/theme.conf"
     [[ -e $sddm_theme_conf ]] || sudo touch $sddm_theme_conf
     echo -e $str | sudo tee $sddm_theme_conf &&
         echo "sddm theme changed successfully"
+
+    if [[ ! -f /etc/systemd/system/multi-user.target.wants/tailscaled.service ]]; then
+        sudo systemctl enable tailscaled
+        sudo systemctl start tailscaled
+    fi
+
+    if [[ ! $(tailscale up 2>/dev/null) ]]; then
+        sudo tailscale set --operator=$USER
+    fi
 }
 
 # define the fedora install function
@@ -202,7 +213,7 @@ if ! (return 2>/dev/null); then
             appimage_setup
             stow --restow -t ~ fedora_home
             stow --restow -t ~/.config c_config
-            sddm_setup
+            system_setup
             update-desktop-database ~/.local/share/applications
     else
             echo "The $os_name not available"
