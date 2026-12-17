@@ -115,8 +115,10 @@
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated": "",
-            "deactivated": ""
+            // "activated": "",
+            // "deactivated": ""
+            "activated": "󰛊",
+            "deactivated": "󰾫"
         }
     },
     "tray": {
@@ -237,6 +239,7 @@
 		"menu-file": "$HOME/.config/waybar/scripts/power_menu.xml", // Menu file in resources folder
 		"menu-actions": {
 			"shutdown": "shutdown",
+            "poweroff": "poweroff",
 			"reboot": "reboot",
 			"suspend": "systemctl suspend",
 			"hibernate": "systemctl hibernate"
