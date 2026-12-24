@@ -120,16 +120,16 @@ local function get_cmd_efm()
 
     if filetype == "python" then
         efm = efm_python
-        if vim.uv.fs_stat("./uv.lock") ~= nil then
-            cmd = { "uv", "run", file_to_execute }
-        else
-            local python_bin = find_python()
-            if not python_bin then
-                vim.notify(error_msg, vim.log.levels.ERROR, {})
-                return nil
-            end
-            cmd = { python_bin, file_to_execute }
+        -- if vim.uv.fs_stat("./uv.lock") ~= nil then
+        --     cmd = { "uv", "run", file_to_execute }
+        -- else
+        local python_bin = find_python()
+        if not python_bin then
+            vim.notify(error_msg, vim.log.levels.ERROR, {})
+            return nil
         end
+        cmd = { python_bin, file_to_execute }
+        -- end
     elseif filetype == "lua" then
         cmd = { "luajit", file_to_execute }
         efm = efm_lua

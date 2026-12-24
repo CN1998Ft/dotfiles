@@ -6,7 +6,8 @@ if vim.g.neovide then
     vim.g.neovide_cursor_animation_length = 0.10
     vim.g.neovide_cursor_short_animation_length = 0.05
     vim.g.neovide_scroll_animation_length = 0.1
-    vim.cmd([[colorscheme default]])
+    vim.opt.relativenumber = true
+    vim.cmd([[colorscheme github_dark_high_contrast]])
     -- ZZ save and restart in neovide instead of exiting it
     vim.keymap.set({ "n" }, "ZZ", function()
         vim.cmd("wa")
