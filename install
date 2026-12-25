@@ -133,7 +133,7 @@ appimage_setup() {
     rm -rf ~/opt/vial > /dev/null 2>&1
     local vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
     wget "$vial_url" -O ~/opt/vial > /dev/null 2>&1
-    echo -n "80% done"
+    echo -n "80% "
 
     rm -rf ~/opt/opencode-desktop > /dev/null 2>&1
     local opencode_url=$(curl -s https://api.github.com/repos/anomalyco/opencode/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
@@ -142,7 +142,9 @@ appimage_setup() {
 
     chmod u+x ~/opt/*
     ~/opt/opencode-desktop --appimage-extract
-    find squashfs-root -type f "opencode-cli" | xargs -0 mv ~/.local/bin
+    [[ -d ~/.local/bin ]] || mkdir ~/.local/bin
+    find squashfs-root -type f -name "opencode-cli" -exec cp {} ~/.local/bin/opencode \;
+    [[ -d ./squashfs-root ]] && [[ -x ~/.local/bin/opencode ]] && rm -rf squashfs-root
     echo "100% [done]"
 
     echo "AppImages downloaded to ~/opt"
@@ -154,8 +156,14 @@ system_setup() {
     str="[General]\nbackground=/usr/share/backgrounds/distant-green-mountains.jpg"
     sddm_theme_conf="/usr/share/sddm/themes/03-sway-fedora/theme.conf"
     [[ -e $sddm_theme_conf ]] || sudo touch $sddm_theme_conf
-    echo -e $str | sudo tee $sddm_theme_conf &&
-        echo "sddm theme changed successfully"
+    echo -e $str | sudo tee $sddm_theme_conf && echo "sddm theme changed successfully"
+    # cursor theme
+    wget https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz
+    tar -xvf ./Bibata-Modern-Ice.tar.xz --directory ~/.local/share/icons
+    echo "*" > ~/.local/share/icons/Bibata-Modern-Ice/.gitignore
+    rm -rf ./Bibata-Modern-Ice*
+    gsettings set org.gnome.desktop.interface cursor-theme "Bibata-Modern-Ice"
+    gsettings set org.gnome.desktop.interface cursor-size 30
 
     if [[ ! -f /etc/systemd/system/multi-user.target.wants/tailscaled.service ]]; then
         sudo systemctl enable tailscaled

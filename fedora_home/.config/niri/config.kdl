@@ -78,6 +78,10 @@ output "eDP-1" {
     focus-at-startup
 }
 
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 30
+}
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
