@@ -90,6 +90,7 @@ m_pkg=(
     ghostty
     status-trio
     tailscale-app
+    opencode-desktop
 )
 
 # define the fedora install function

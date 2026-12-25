@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=OpenCode
+Exec=bash -c "~/opt/opencode-desktop"
+Icon=opencode
+StartupWMClass=opencode.desktop
+Categories=Development;
+Terminal=false
+MimeType=x-scheme-handler/opencode;
+Icon=/home/fengtao/.local/share/icons/opencode.png
