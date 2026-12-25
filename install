@@ -112,40 +112,38 @@ fedora_install() {
 
 appimage_setup() {
     echo -n "[[Installing AppImages into ~/opt/ ... ]]: "
-    if [[ ! -d ~/opt ]]; then
-        mkdir ~/opt> /dev/null 2>&1
-    fi
+    mkdir ~/opt > /dev/null 2>&1
 
-    if [[ -x ~/opt/neovide ]]; then
-        rm -rf ~/opt/neovide
-        local neovide_url="https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage"
-        wget "$neovide_url" -O ~/opt/neovide > /dev/null 2>&1
-        echo -n "25% "
-    fi
+    rm -rf ~/opt/neovide > /dev/null 2>&1
+    local neovide_url="https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage"
+    wget "$neovide_url" -O ~/opt/neovide > /dev/null 2>&1
+    echo -n "20% "
 
     # The download speed for drawio and Wechat are too slow so no re-download everytime.
-    if [[ ! -x ~/opt/drawio ]]; then
-        rm -rf ~/opt/drawio
-        local drawio_url=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest | grep "browser_download_url.*x86_64.*AppImage" | cut -d '"' -f 4)
-        wget "$drawio_url" -O ~/opt/drawio > /dev/null 2>&1
-        echo -n "50% "
-    fi
+    rm -rf ~/opt/drawio > /dev/null 2>&1
+    local drawio_url=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest | grep "browser_download_url.*x86_64.*AppImage" | cut -d '"' -f 4)
+    wget "$drawio_url" -O ~/opt/drawio > /dev/null 2>&1
+    echo -n "40% "
 
-    if [[ ! -x ~/opt/wechat ]]; then
-        rm -rf ~/opt/wechat
-        local wechat_url="https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage"
-        wget "$wechat_url" -O ~/opt/wechat > /dev/null 2>&1
-        echo -n "75% "
-    fi
+    rm -rf ~/opt/wechat > /dev/null 2>&1
+    local wechat_url="https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage"
+    wget "$wechat_url" -O ~/opt/wechat > /dev/null 2>&1
+    echo -n "60% "
 
-    if [[ -x ~/opt/vial ]]; then
-        rm -rf ~/opt/vial
-        local vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
-        wget $vial_url -O ~/opt/vial > /dev/null 2>&1
-        echo -n "100% done"
-    fi
+    rm -rf ~/opt/vial > /dev/null 2>&1
+    local vial_url=$(curl -s https://api.github.com/repos/vial-kb/vial-gui/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
+    wget "$vial_url" -O ~/opt/vial > /dev/null 2>&1
+    echo -n "80% done"
+
+    rm -rf ~/opt/opencode-desktop > /dev/null 2>&1
+    local opencode_url=$(curl -s https://api.github.com/repos/anomalyco/opencode/releases/latest | grep "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
+    wget "$opencode_url" -O ~/opt/opencode-desktop > /dev/null 2>&1
+    echo -n "90% "
 
     chmod u+x ~/opt/*
+    ~/opt/opencode-desktop --appimage-extract
+    find squashfs-root -type f "opencode-cli" | xargs -0 mv ~/.local/bin
+    echo "100% [done]"
 
     echo "AppImages downloaded to ~/opt"
 }
@@ -173,13 +171,13 @@ system_setup() {
 mac_install() {
     brew --version &>/dev/null \
         || curl -fsSL \
-        https://raw.githubusercontent.com/Hombrew/install/HEAD/install.sh
+        https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh
     max="${#c_pkg[@]}"
     for ((i = 0; i < $max; i++)); do
         brew install -y "${c_pkg[i]}"
     done
     max1="${#m_pkg[@]}"
-    for ((i = 0; i < $max; i++)); do
+    for ((i = 0; i < $max1; i++)); do
         brew install -y "${m_pkg[i]}"
     done
     brew update && brew upgrade -y && brew cleanup --prune=all
@@ -211,7 +209,9 @@ if ! (return 2>/dev/null); then
             mac_default
     elif [[ "$node_name" =~ $fedora_node_name_regex ]]; then
             fedora_install
-            appimage_setup
+            if [[ "$1" == "app" ]]; then
+                appimage_setup
+            fi
             stow --restow -t ~ fedora_home
             stow --restow -t ~/.config c_config
             system_setup
