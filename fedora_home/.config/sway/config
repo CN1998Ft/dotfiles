@@ -26,7 +26,7 @@ set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
 #
 output * bg /usr/share/backgrounds/distant-green-mountains.jpg fill
 # cursor theme
-seat seat0 xcursor_theme BreezeX-Black 28
+seat seat0 xcursor_theme BreezeX-Black 40
 ### Idle configuration
 #
 # Example configuration:

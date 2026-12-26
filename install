@@ -163,7 +163,7 @@ system_setup() {
     echo "*" > ~/.local/share/icons/BreezeX-Black/.gitignore
     rm -rf ./BreezeX-Black*
     gsettings set org.gnome.desktop.interface cursor-theme "BreezeX-Black"
-    gsettings set org.gnome.desktop.interface cursor-size 28
+    gsettings set org.gnome.desktop.interface cursor-size 40
 
     if [[ ! -f /etc/systemd/system/multi-user.target.wants/tailscaled.service ]]; then
         sudo systemctl enable tailscaled

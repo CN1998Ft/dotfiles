@@ -2,7 +2,7 @@
 Type=Application
 Name=Wechat
 GenericName=GUI Wechat
-Exec=bash -c "XCURSOR_THEME=BreezeX-Black XCURSOR_SIZE=24 ~/opt/wechat"
+Exec=bash -c "XCURSOR_THEME=BreezeX-Black XCURSOR_SIZE=40 ~/opt/wechat"
 Terminal=false
 Keywords=Communication;Social;
 Icon=/home/fengtao/.local/share/icons/wechat.png

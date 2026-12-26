@@ -80,7 +80,7 @@ output "eDP-1" {
 
 cursor {
     xcursor-theme "BreezeX-Black"
-    xcursor-size 28
+    xcursor-size 40
 }
 
 // Settings that influence how windows are positioned and sized.
