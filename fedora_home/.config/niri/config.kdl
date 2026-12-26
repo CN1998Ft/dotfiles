@@ -79,8 +79,8 @@ output "eDP-1" {
 }
 
 cursor {
-    xcursor-theme "Bibata-Modern-Ice"
-    xcursor-size 30
+    xcursor-theme "BreezeX-Black"
+    xcursor-size 28
 }
 
 // Settings that influence how windows are positioned and sized.

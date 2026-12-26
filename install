@@ -158,12 +158,12 @@ system_setup() {
     [[ -e $sddm_theme_conf ]] || sudo touch $sddm_theme_conf
     echo -e $str | sudo tee $sddm_theme_conf && echo "sddm theme changed successfully"
     # cursor theme
-    wget https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz
-    tar -xvf ./Bibata-Modern-Ice.tar.xz --directory ~/.local/share/icons
-    echo "*" > ~/.local/share/icons/Bibata-Modern-Ice/.gitignore
-    rm -rf ./Bibata-Modern-Ice*
-    gsettings set org.gnome.desktop.interface cursor-theme "Bibata-Modern-Ice"
-    gsettings set org.gnome.desktop.interface cursor-size 30
+    wget https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Black.tar.xz
+    tar -xvf ./BreezeX-Black.tar.xz --directory ~/.local/share/icons
+    echo "*" > ~/.local/share/icons/BreezeX-Black/.gitignore
+    rm -rf ./BreezeX-Black*
+    gsettings set org.gnome.desktop.interface cursor-theme "BreezeX-Black"
+    gsettings set org.gnome.desktop.interface cursor-size 28
 
     if [[ ! -f /etc/systemd/system/multi-user.target.wants/tailscaled.service ]]; then
         sudo systemctl enable tailscaled
