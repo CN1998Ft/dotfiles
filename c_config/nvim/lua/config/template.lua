@@ -21,7 +21,7 @@ end
 local function find_bash_file(filename)
     -- exceptional filenames
     ---@type string[]
-    local non_bash_filenames = { "makefile", "Makefile", "GNUmakefile", "configure" }
+    local non_bash_filenames = { "tmp", "temp", "makefile", "Makefile", "GNUmakefile", "configure" }
     ---@type boolean
     local contains_non_bash_filename = vim.tbl_contains(non_bash_filenames, filename)
 
