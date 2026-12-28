@@ -11,6 +11,7 @@ require("plugins.lsp")
 require("plugins.debugger")
 require("plugins.text_editing")
 require("plugins.explorer")
+require("plugins.firenvim")
 
 require("after.neovide")
 -- require("after.theme")
