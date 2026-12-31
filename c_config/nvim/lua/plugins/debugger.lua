@@ -180,7 +180,7 @@ local function find_debugger()
         debugger_bin =
             vim.fs.normalize(vim.fn.stdpath("data") .. "/mason/packages/codelldb/extension/adapter/codelldb.exe")
     elseif os_name == "Darwin" then
-        local temp_bin = vim.fn.system("brew --prefix llvm") .. "/bin/lldb-dap"
+        local temp_bin = vim.fn.system("xcode-select -p"):gsub("\n", "/usr/bin/lldb-dap")
         debugger_bin = string.gsub(temp_bin, "\n", "")
     elseif os_name == "Linux" then
         debugger_bin = "gdb"

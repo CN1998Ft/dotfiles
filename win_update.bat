@@ -22,8 +22,8 @@ if not exist "%USERPROFILE%\scoop\buckets\extras" (
     call scoop bucket add extras
 )
 
-set package=bat cloc eza fastfetch fd ffmpeg fzf git glazewm neovim
-set package1=ripgrep starship yasb zoxide miktex pandoc glow mpv
+set package=bat cloc eza fastfetch fd ffmpeg fzf git glazewm neovim tailscale
+set package1=ripgrep starship yasb zoxide miktex pandoc glow mpv opencode-desktop
 set package2=jq poppler resvg imagemagick pwsh luajit nodejs uv
 set package3=clink yt-dlp 7zip psmux neovide okular draw.io bottom
 
